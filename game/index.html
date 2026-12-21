@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Vault — Escape Room</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app" aria-label="The Clockmaker's Vault escape room game">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">◷</div>
+      <div>
+        <h1>The Clockmaker's Vault</h1>
+        <p>One room · three locks · escape before the dawn bell</p>
+      </div>
+    </div>
+    <div class="hud-stats" role="status" aria-label="Game status">
+      <div class="stat"><span>Time</span><strong id="timer">00:00</strong></div>
+      <div class="stat"><span>Locks</span><strong id="lock-count">0 / 3</strong></div>
+      <div class="stat"><span>Gears</span><strong id="gear-count">0 / 3</strong></div>
+      <div class="stat"><span>Score</span><strong id="score">1000</strong></div>
+    </div>
+    <div class="hud-actions">
+      <button id="hint-btn" type="button">💡 Hint <kbd>H</kbd></button>
+      <button id="sound-btn" type="button" aria-pressed="true">🔊 Sound</button>
+      <button id="restart-btn" type="button">↺ Restart</button>
+    </div>
+  </header>
+
+  <section id="stage-wrap">
+    <div id="room" aria-label="The clockmaker's study. Click objects to examine them."></div>
+    <aside id="side">
+      <section class="panel" id="objective-panel">
+        <h2>Objective</h2>
+        <p id="objective">Search the study. The door needs a code and a key.</p>
+        <ol id="lock-list">
+          <li data-lock="cabinet"><span class="lock-ico">🔒</span> Cabinet padlock</li>
+          <li data-lock="safe"><span class="lock-ico">🔒</span> Safe dial</li>
+          <li data-lock="door"><span class="lock-ico">🔒</span> Door keypad + iron key</li>
+        </ol>
+      </section>
+      <section class="panel" id="log-panel">
+        <h2>Notebook</h2>
+        <ul id="log" aria-live="polite"></ul>
+      </section>
+      <section class="panel" id="help-panel">
+        <h2>How to play</h2>
+        <p>Click glowing objects to examine them. Select an inventory item, then click where to use it. Keys: <kbd>Esc</kbd> close · <kbd>H</kbd> hint · <kbd>1–9</kbd> keypad.</p>
+      </section>
+    </aside>
+  </section>
+
+  <footer id="inventory-bar">
+    <span class="inv-label">Inventory</span>
+    <div id="inventory" role="listbox" aria-label="Inventory items"></div>
+    <p id="message" role="status" aria-live="polite">You wake on the study floor. The door clicks shut behind you…</p>
+  </footer>
+
+  <div id="modal-backdrop" hidden>
+    <div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" type="button" aria-label="Close">✕</button>
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <div id="toast" hidden></div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
